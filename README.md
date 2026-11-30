@@ -21,3 +21,15 @@ See:
 - [Models notebook](./notebooks/02_models.ipynb) for basic model demonstrations.
 - [Benchmark evaluations](./notebooks/03_benchmark_evaluation.ipynb) for statistical tests and visualisations.
 - [Substructure importance notebook](./notebooks/04_substructure_importance.ipynb) for estimating pre-trained GIN substructure importance.
+
+### Figures
+
+The notebooks in `notebooks/` and `notebooks/ablations/` save their figures through [`notebooks/figure_paths.py`](./notebooks/figure_paths.py), using one layout:
+
+```
+$FIGURES_DIR                 (default: figures/ in the repository root)
+    main_body/               figures in the main text
+    supplementary/<topic>/   supplementary figures, e.g. benchmark/chembl/, tuning/, statistical_tests/
+```
+
+Set `FIGURES_DIR` (and optionally `FILE_FORMAT`, default `pdf`) as environment variables or in an `.env` file to save elsewhere. The numerical source data behind each figure is written to [`figure_source_data/`](./figure_source_data/).
