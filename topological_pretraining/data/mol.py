@@ -753,6 +753,7 @@ class Standardizer:
 		canonical_tautomer: bool = True,
 		keep_chirality: bool = True,
 		verbose: bool = False,
+		raise_errors: bool = False,
 		n_jobs: int = 1,
 	):
 		self.sanitize = sanitize
@@ -764,6 +765,7 @@ class Standardizer:
 		self.tautomer_keep_chirality = keep_chirality
 		self.verbose = verbose
 		self.n_jobs = n_jobs
+		self.raise_errors = raise_errors
 
 	def standardize(self, mol: Chem.Mol) -> Chem.Mol:
 		"""
@@ -795,7 +797,7 @@ class Standardizer:
 				mol = self.run_neutralize(mol)
 
 			if self.reionize:
-				self.run_reionize(mol)
+				mol = self.run_reionize(mol)
 
 			if self.canonical_tautomer:
 				mol = self.run_canonical_tautomer(mol)
@@ -803,8 +805,11 @@ class Standardizer:
 			mol.UpdatePropertyCache()
 			return mol
 		except Exception as e:
-			print(f'Error standardizing molecule: {e}')
-			return None
+			if self.raise_errors:
+				raise e
+			else:
+				print(f'Error standardizing molecule: {e}')
+				return None
 
 	def __call__(self, mol: Chem.Mol | list[Chem.Mol]) -> Chem.Mol:
 		"""
