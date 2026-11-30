@@ -121,13 +121,13 @@ class BaseGNN(torch.nn.Module):
 			self.layers['node_embedding'] = None
 
 		layer_count = 0
-		if input_dim != hidden_dim:
+		if input_dim != hidden_dim and layer_count < num_layers:
 			self.layers[f'conv_{layer_count}'] = self._init_layer(
 				input_dim=input_dim, hidden_dim=hidden_dim, **gnn_kwargs
 			)
 			layer_count += 1
 
-		if share_weights:
+		if share_weights and layer_count < num_layers:
 			self.layers[f'conv_{layer_count}'] = self._init_layer(
 				input_dim=hidden_dim, hidden_dim=hidden_dim, **gnn_kwargs
 			)
@@ -137,7 +137,7 @@ class BaseGNN(torch.nn.Module):
 					mlp=self.layers[f'conv_{layer_count}'].nn, **gnn_kwargs
 				)
 
-		else:
+		elif not share_weights and layer_count < num_layers:
 			for i in range(layer_count, num_layers):
 				self.layers[f'conv_{i}'] = self._init_layer(
 					input_dim=hidden_dim, hidden_dim=hidden_dim, **gnn_kwargs
@@ -309,7 +309,8 @@ class BaseGNN(torch.nn.Module):
 		batch : torch.Tensor, optional
 		    A tensor indicating the batch indices for each node in the graph.
 		"""
-		embedded = embedded or torch.tensor([False])
+		if embedded is None:
+			embedded = torch.tensor([False])
 		if embedded.all():
 			return x, embedded
 		elif embedded.any():
@@ -534,7 +535,8 @@ class BaseGNN(torch.nn.Module):
 		"""
 		if x is None:
 			return None
-		embedded = embedded or torch.tensor([False])
+		if embedded is None:
+			embedded = torch.tensor([False])
 		embedded = embedded.to(x.device)
 		out = self.prepare_out(x)
 		out, x = self.prepare_embedding(out, x, embedded, batch)
