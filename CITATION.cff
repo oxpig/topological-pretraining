@@ -1,0 +1,74 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper (preferred-citation below)."
+type: software
+title: "topological-pretraining: code for 'On Improving Graph Neural Networks for QSAR by Pre-training on Extended-Connectivity Fingerprints'"
+version: 1.0.0
+date-released: "2026-12-01"
+license: BSD-3-Clause
+repository-code: "https://github.com/smkyrle/topological-pretraining"
+abstract: >-
+  Code, pre-trained models and notebooks for pre-training graph neural networks
+  to predict Extended-Connectivity Fingerprints (ECFP) and evaluating them on
+  QSAR benchmarks, including statistical tests, out-of-distribution splits and
+  ablation studies.
+keywords:
+  - Extended-Connectivity Fingerprints
+  - molecular property prediction
+  - graph neural networks
+  - pre-training
+  - QSAR
+  - out-of-distribution generalisation
+  - molecular substructures
+authors:
+  - family-names: Money-Kyrle
+    given-names: Sam
+    affiliation: "Department of Statistics, University of Oxford"
+    orcid: "https://orcid.org/0000-0002-7683-4226"
+  - family-names: Dablander
+    given-names: Markus
+    affiliation: "Mathematical Institute, University of Oxford"
+    orcid: "https://orcid.org/0000-0001-6218-8860"
+  - family-names: Hanser
+    given-names: Thierry
+    affiliation: "Molecular Informatics and AI, Lhasa Limited"
+    orcid: "https://orcid.org/0000-0002-0392-6154"
+  - family-names: Werner
+    given-names: Stephane
+    affiliation: "Molecular Informatics and AI, Lhasa Limited"
+  - family-names: Deane
+    given-names: Charlotte M.
+    affiliation: "Department of Statistics, University of Oxford"
+    orcid: "https://orcid.org/0000-0003-1388-2252"
+  - family-names: Morris
+    given-names: Garrett M.
+    affiliation: "Department of Statistics, University of Oxford"
+    orcid: "https://orcid.org/0000-0003-1731-8405"
+preferred-citation:
+  type: article
+  title: "On Improving Graph Neural Networks for QSAR by Pre-training on Extended-Connectivity Fingerprints"
+  authors:
+    - family-names: Money-Kyrle
+      given-names: Sam
+    - family-names: Dablander
+      given-names: Markus
+    - family-names: Hanser
+      given-names: Thierry
+    - family-names: Werner
+      given-names: Stephane
+    - family-names: Deane
+      given-names: Charlotte M.
+    - family-names: Morris
+      given-names: Garrett M.
+  journal: arXiv
+  year: 2026
+  month: 5
+  doi: 10.48550/arXiv.2605.10722
+  url: "https://arxiv.org/abs/2605.10722"
+references:
+  - type: data
+    title: "Source data and results for 'On Improving Graph Neural Networks for QSAR by Pre-training on Extended-Connectivity Fingerprints'"
+    authors:
+      - family-names: Money-Kyrle
+        given-names: Sam
+    doi: 10.5281/zenodo.24693872
+    repository: "https://doi.org/10.5281/zenodo.24693872"

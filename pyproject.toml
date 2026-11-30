@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "topological-pretraining"
-version = "0.1.0"
+version = "1.0.0"
 requires-python = "==3.12.*"
 description = "Python code for experiments on pre-training graph isomorphism networks with ECFPs to improve QSAR prediction."
 readme = "README.md"
