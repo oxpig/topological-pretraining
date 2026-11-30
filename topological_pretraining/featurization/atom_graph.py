@@ -306,3 +306,28 @@ class AtomFeatureGraphFeaturizer(GraphFeaturizer):
 	@property
 	def vocab_size(self):
 		return None
+
+	def __init__(self, verbose: bool = False, global_token: bool = False, **kwargs):
+		super().__init__(verbose=verbose, global_token=global_token)
+		self.is_fitted_ = True
+
+	def fit(self, graphs):
+		"""
+		Fit the featurizer to a list of graphs.
+
+		Parameters
+		----------
+		graphs : list of pyg.data.Data
+		    List of graphs to fit the featurizer to.
+		"""
+		self.is_fitted_ = True
+
+	def to_dict(self):
+		"""
+		Convert the featurizer's parameters and state to a dictionary.
+		"""
+		return {
+			'name': self.name,
+			'is_fitted_': True,
+			'transform_kwargs': {},
+		}

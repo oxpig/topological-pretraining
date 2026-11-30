@@ -1,12 +1,13 @@
 import torch
 
-from .atom_graph import AtomGraphFeaturizer
+from .atom_graph import AtomFeatureGraphFeaturizer, AtomGraphFeaturizer
 from .base import BaseFeaturizer
 from .baseline import ECFP, FCFP, PDV, SNS
 from .morgan_graph import MorganGraphFeaturizer
 
 all_featurizers = {
 	'AtomGraphFeaturizer': AtomGraphFeaturizer,
+	'AtomFeatureGraphFeaturizer': AtomFeatureGraphFeaturizer,
 	'MorganGraphFeaturizer': MorganGraphFeaturizer,
 	'ECFP': ECFP,
 	'FCFP': FCFP,
