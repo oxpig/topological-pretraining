@@ -20,3 +20,7 @@ data/*molecules.npz
 
 # ignore symlinks - put "symlink" in the name of the symlink to ignore it
 *symlink*
+
+figure_source_data/
+results/ablations/*
+results/importance/*
