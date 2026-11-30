@@ -290,12 +290,19 @@ class GraphDataset(pyg.data.InMemoryDataset):
 		self.make_raw_dir()
 		self.save_molecules(self._molecules)
 		self.make_raw_graphs()
+		print('Loading raw graphs...') if self.verbose else None
 		data_list = self.load_raw_graphs()
 		data_list = [graph for graph in data_list if self.pre_filter(graph)]
 		if self.fit_featurizer:
 			self.run_featurizer_fitting(data_list)
-
-		data_list = [self.featurizer.encode(graph) for graph in data_list]
+		with tqdm(
+			total=len(data_list),
+			desc='Processing graphs',
+			disable=not self.verbose,
+		) as pbar:
+			for idx in range(len(data_list)):
+				data_list[idx] = self.featurizer.encode(data_list[idx])
+				pbar.update(1)
 		self.save(data_list, self.processed_graphs_path)
 
 	def make_raw_dir(self):
@@ -374,6 +381,9 @@ class GraphDataset(pyg.data.InMemoryDataset):
 		Raw graphs are saved as dictionaries.
 		"""
 		if self.check_raw_graphs():
+			print(
+				f'Raw graphs already exist at {self.raw_graphs_path}. Loading instead.'
+			) if self.verbose else None
 			return
 		molecules = self.molecules
 		data_list = []
