@@ -8,7 +8,7 @@ from ..base import BaseDataFrame
 
 class FactorXA(BaseDataFrame):
 	"""
-	Dataset of binding affinities of small molecules with Factor XA.
+	Dataset of binding affinities of small molecules with Factor Xa.
 	Data from ChEMBL, curated by Dablander, M. et al. (2023)
 	(https://doi.org/10.1186/s13321-023-00708-w)
 	"""
